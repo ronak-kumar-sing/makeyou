@@ -55,7 +55,7 @@ export default function Navbar() {
         <header
             className={clsx(
                 "fixed left-0 right-0 z-50 transition-all duration-500 ease-in-out border-b border-transparent",
-                isScrolled ? `${getTopPosition()} bg-background/80 backdrop-blur-md py-4 border-border/40` : `${getTopPosition()} bg-transparent py-6`
+                isScrolled ? `${getTopPosition()} bg-background/80 backdrop-blur-md py-4 border-border/40` : `${getTopPosition()} bg-transparent py-6 pointer-events-none`
             )}
         >
             <div className="container-padding max-w-7xl mx-auto flex items-center justify-between pointer-events-none">

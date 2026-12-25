@@ -34,7 +34,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                 <div className="hidden md:block">
                     <ThreeBackground />
                 </div>
-                <div className="relative z-10 pointer-events-none">
+                <div className="relative z-10">
                     {children}
                 </div>
             </ClickSpark>
