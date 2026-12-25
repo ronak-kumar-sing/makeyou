@@ -1,21 +1,24 @@
 'use client';
 
-import { useRef, useMemo, useState, useEffect } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useRef, useEffect } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, MeshDistortMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 
-function Particles({ count = 100 }) {
-    const points = useMemo(() => {
-        const p = new Float32Array(count * 3);
-        for (let i = 0; i < count; i++) {
-            p[i * 3] = (Math.random() - 0.5) * 15;
-            p[i * 3 + 1] = (Math.random() - 0.5) * 15;
-            p[i * 3 + 2] = (Math.random() - 0.5) * 10;
-        }
-        return p;
-    }, [count]);
+function createParticles(count: number) {
+    const p = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+        p[i * 3] = (Math.random() - 0.5) * 15;
+        p[i * 3 + 1] = (Math.random() - 0.5) * 15;
+        p[i * 3 + 2] = (Math.random() - 0.5) * 10;
+    }
+    return p;
+}
 
+// Generated once, outside render, so React never sees a different value on a re-render.
+const PARTICLES = createParticles(80);
+
+function Particles() {
     const ref = useRef<THREE.Points>(null);
 
     useFrame((state, delta) => {
@@ -31,7 +34,7 @@ function Particles({ count = 100 }) {
                 <bufferGeometry>
                     <bufferAttribute
                         attach="attributes-position"
-                        args={[points, 3]}
+                        args={[PARTICLES, 3]}
                     />
                 </bufferGeometry>
                 <pointsMaterial
@@ -49,7 +52,6 @@ function Particles({ count = 100 }) {
 // Interactive floating orb that follows mouse
 function InteractiveOrb() {
     const meshRef = useRef<THREE.Mesh>(null);
-    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
     const targetPos = useRef({ x: 0, y: 0 });
 
     useEffect(() => {
@@ -139,7 +141,7 @@ export default function ThreeBackground() {
             >
                 <ambientLight intensity={0.6} />
                 <directionalLight position={[5, 5, 5]} intensity={0.3} />
-                <Particles count={80} />
+                <Particles />
                 <InteractiveOrb />
                 <FloatingShapes />
             </Canvas>

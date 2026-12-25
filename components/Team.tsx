@@ -84,7 +84,7 @@ export default function Team() {
 
                             <div className="pt-6">
                                 <a
-                                    href="https://ronak.dev"
+                                    href="https://ronak-kumar-singh.vercel.app/"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center text-primary font-semibold hover:underline group"

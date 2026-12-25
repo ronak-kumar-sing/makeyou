@@ -30,15 +30,29 @@ export default function Preloader() {
     }, []);
 
     useEffect(() => {
+        const playExitAnimation = () => {
+            gsap.timeline()
+                .to(textRef.current, {
+                    y: -20,
+                    opacity: 0,
+                    duration: 0.5,
+                    ease: 'power3.in'
+                })
+                .to(containerRef.current, {
+                    yPercent: -100,
+                    duration: 1.2,
+                    ease: 'power4.inOut',
+                    onStart: () => setIsPreloaderComplete(true)
+                }, '-=0.2');
+        };
+
         if (progress >= 100 && containerRef.current) {
             // Complete the loading animation
             gsap.to(barRef.current, {
                 width: '100%',
                 duration: 0.3,
                 ease: 'power2.out',
-                onComplete: () => {
-                    playExitAnimation();
-                }
+                onComplete: playExitAnimation
             });
 
             if (counterRef.current) counterRef.current.innerText = '100';
@@ -50,24 +64,7 @@ export default function Preloader() {
             });
             if (counterRef.current) counterRef.current.innerText = progress.toString();
         }
-    }, [progress]);
-
-    const playExitAnimation = () => {
-        const tl = gsap.timeline();
-
-        tl.to(textRef.current, {
-            y: -20,
-            opacity: 0,
-            duration: 0.5,
-            ease: 'power3.in'
-        })
-            .to(containerRef.current, {
-                yPercent: -100,
-                duration: 1.2,
-                ease: 'power4.inOut',
-                onStart: () => setIsPreloaderComplete(true)
-            }, '-=0.2');
-    };
+    }, [progress, setIsPreloaderComplete]);
 
     return (
         <div ref={containerRef} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background text-foreground overflow-hidden">

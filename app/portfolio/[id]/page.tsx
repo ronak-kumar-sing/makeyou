@@ -1,7 +1,6 @@
-'use client';
-
-import { useParams, useRouter } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, Code, CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 const projectsData = [
@@ -74,38 +73,30 @@ const projectsData = [
   }
 ];
 
-export default function ProjectDetailPage() {
-  const params = useParams();
-  const router = useRouter();
-  const projectId = params.id as string;
+export function generateStaticParams() {
+  return projectsData.map(({ id }) => ({ id }));
+}
 
+// Only the ids above exist; anything else is a 404.
+export const dynamicParams = false;
+
+export default async function ProjectDetailPage(props: { params: Promise<{ id: string }> }) {
+  const { id: projectId } = await props.params;
   const project = projectsData.find(p => p.id === projectId);
-
-  if (!project) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Project Not Found</h1>
-          <Link href="/#portfolio" className="text-[#4C8EFF] hover:underline">
-            Back to Portfolio
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (!project) notFound();
 
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4">
-          <button
-            onClick={() => router.push('/#portfolio')}
-            className="flex items-center gap-2 text-gray-600 hover:text-[#4C8EFF] transition-colors"
+          <Link
+            href="/#work"
+            className="inline-flex items-center gap-2 text-gray-600 hover:text-[#4C8EFF] transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
-            <span className="font-medium">Back to Portfolio</span>
-          </button>
+            <span className="font-medium">Back to Work</span>
+          </Link>
         </div>
       </header>
 
@@ -134,6 +125,7 @@ export default function ProjectDetailPage() {
             <div className="relative bg-gray-200" style={{ paddingBottom: '56.25%' }}>
               <iframe
                 src={project.videoEmbed}
+                title={`${project.name} demo video`}
                 className="absolute inset-0 w-full h-full"
                 allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
                 allowFullScreen
@@ -217,7 +209,7 @@ export default function ProjectDetailPage() {
               <div className="bg-gradient-to-br from-[#4C8EFF] to-[#3A7AE8] rounded-2xl p-6 text-white shadow-lg">
                 <h3 className="text-xl font-bold mb-3">Interested in Similar Work?</h3>
                 <p className="text-white/90 mb-4 text-sm">
-                  Let's discuss how we can bring your project to life with cutting-edge technology.
+                  Let&apos;s discuss how we can bring your project to life with cutting-edge technology.
                 </p>
                 <Link
                   href="/#contact"
@@ -249,10 +241,12 @@ export default function ProjectDetailPage() {
                 >
                   <article className="bg-gray-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                     <div className="relative h-48 overflow-hidden bg-gray-200">
-                      <img
+                      <Image
                         src={relatedProject.image}
                         alt={relatedProject.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="object-cover group-hover:scale-110 transition-transform duration-300"
                       />
                     </div>
                     <div className="p-6">

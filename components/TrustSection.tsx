@@ -54,8 +54,8 @@ export default function TrustSection() {
             });
 
             // Timeline visualization
-            const steps = gsap.utils.toArray('.process-step');
-            steps.forEach((step: any, i) => {
+            const steps = gsap.utils.toArray<HTMLElement>('.process-step');
+            steps.forEach((step, i) => {
                 gsap.from(step, {
                     scrollTrigger: {
                         trigger: step,
@@ -88,7 +88,7 @@ export default function TrustSection() {
                 </div>
 
                 {/* How I Work */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24">
+                <div id="process" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24">
                     <div className="max-w-xl">
                         <h2 className="text-sm font-semibold tracking-widest uppercase text-muted-foreground mb-4">The Process</h2>
                         <h3 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Designed for clarity and speed.</h3>

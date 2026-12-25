@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "../components/SmoothScroll";
 import ClientLayout from "../components/ClientLayout";
+import { CONTACT_EMAIL, CONTACT_PHONE, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +17,6 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://makeyou.online";
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -29,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "MakeYou - Premium Web Development & Digital Solutions | India",
     template: "%s | MakeYou Digital",
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
     "React developer India",
     "freelance web developer",
   ],
-  authors: [{ name: "Ronak Kumar Singh", url: siteUrl }],
+  authors: [{ name: "Ronak Kumar Singh", url: SITE_URL }],
   creator: "Ronak Kumar Singh",
   publisher: "MakeYou Digital",
   formatDetection: {
@@ -64,14 +63,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteUrl,
+    url: SITE_URL,
     siteName: "MakeYou Digital",
     title: "MakeYou - Premium Web Development & Digital Solutions",
     description:
       "Professional web development for Indian local businesses. Stunning websites starting ₹4,999. Kirana stores, Salons, Clinics, Gyms & more.",
     images: [
       {
-        url: `${siteUrl}/og-image.jpg`,
+        url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: "MakeYou Digital - Web Development Agency",
@@ -83,7 +82,7 @@ export const metadata: Metadata = {
     title: "MakeYou - Premium Web Development & Digital Solutions",
     description:
       "Professional web development for Indian local businesses. Stunning websites starting ₹4,999.",
-    images: [`${siteUrl}/og-image.jpg`],
+    images: [`${SITE_URL}/og-image.jpg`],
     creator: "@makeyouonline",
   },
   robots: {
@@ -101,7 +100,7 @@ export const metadata: Metadata = {
     google: process.env.GOOGLE_SITE_VERIFICATION,
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: SITE_URL,
   },
   category: "technology",
 };
@@ -112,17 +111,17 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
+      "@id": `${SITE_URL}/#organization`,
       name: "MakeYou Digital",
-      url: siteUrl,
+      url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/logo.svg`,
+        url: `${SITE_URL}/logo.svg`,
       },
       description:
         "Professional web development agency specializing in affordable websites for Indian local businesses.",
-      email: "ronakkumar20062006@gmail.com",
-      telephone: "+91-7009097789",
+      email: CONTACT_EMAIL,
+      telephone: CONTACT_PHONE,
       address: {
         "@type": "PostalAddress",
         addressCountry: "IN",
@@ -136,23 +135,18 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: siteUrl,
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: "MakeYou Digital",
-      publisher: { "@id": `${siteUrl}/#organization` },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${siteUrl}/?s={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
+      publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
       "@type": "LocalBusiness",
-      "@id": `${siteUrl}/#localbusiness`,
+      "@id": `${SITE_URL}/#localbusiness`,
       name: "MakeYou Digital",
-      image: `${siteUrl}/og-image.jpg`,
-      telephone: "+91-7009097789",
-      email: "ronakkumar20062006@gmail.com",
+      image: `${SITE_URL}/og-image.jpg`,
+      telephone: CONTACT_PHONE,
+      email: CONTACT_EMAIL,
       priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
@@ -168,7 +162,7 @@ const jsonLd = {
     {
       "@type": "Service",
       name: "Website Development",
-      provider: { "@id": `${siteUrl}/#organization` },
+      provider: { "@id": `${SITE_URL}/#organization` },
       description: "Professional website development for local businesses in India",
       areaServed: "India",
       offers: {
