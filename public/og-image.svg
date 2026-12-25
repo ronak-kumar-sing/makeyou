@@ -12,15 +12,11 @@
   <circle cx="260" cy="335" r="8" fill="#3B82F6"/>
   
   <!-- Text -->
-  <text x="340" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" fill="#0a0a0a">MAKEYOU</text>
-  <text x="650" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" fill="#3B82F6">.</text>
-  <text x="680" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" fill="#0a0a0a">ONLINE</text>
+  <text x="340" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" fill="#0a0a0a">MAKEYOU<tspan fill="#3B82F6">.</tspan></text>
   
   <text x="340" y="360" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="400" fill="#666666">Premium Web Development &amp; Digital Solutions</text>
   
   <!-- Bottom tagline -->
-  <text x="340" y="420" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" fill="#999999">Websites for Indian Local Businesses • Starting ₹4,999</text>
+  <text x="340" y="420" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" fill="#999999">Websites for Indian Local Businesses</text>
   
-  <!-- Website URL -->
-  <text x="100" y="580" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#3B82F6">makeyou.online</text>
 </svg>
