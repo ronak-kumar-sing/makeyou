@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { suggestRequestSchema, suggestResponseSchema } from '@/lib/ai';
+import { clientIp, rateLimited } from '@/lib/rateLimit';
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+const DEFAULT_MODEL = 'gemini-3.8-flash';
 
-const SYSTEM_PROMPT = `SYSTEM:
-You are the AI engine of the "AI Todo Assistant". Your task is to analyze user input and generate structured actionable todos for the currently selected PROJECT — not global.
+const SYSTEM_PROMPT = `You are the AI engine of the "AI Todo Assistant". Your task is to analyze user input and generate structured actionable todos for the currently selected PROJECT — not global.
 
 RULES:
 1. All suggestions, todos, and subtasks must be attached to ONLY the currently selected project (project_id provided in input). Never create cross-project items.
@@ -52,82 +53,38 @@ Return JSON following the schema exactly.
 No explanations. No markdown.`;
 
 export async function POST(request: NextRequest) {
+  if (rateLimited(`ai:${clientIp(request)}`, 10, 10 * 60_000)) {
+    return NextResponse.json({ error: 'Too many requests. Please try again in a few minutes.' }, { status: 429 });
+  }
+
+  const parsed = suggestRequestSchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? 'Invalid data' }, { status: 400 });
+  }
+  const { projectDescription, language } = parsed.data;
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    console.warn('GEMINI_API_KEY is not set, the AI planner is disabled.');
+    return NextResponse.json({ error: 'The AI assistant is not available right now.' }, { status: 503 });
+  }
+
+  const languageName = language === 'hi' ? 'Hindi' : 'English';
+
   try {
-    const body = await request.json();
-    const { context, budget, timeline, type, pages, project_id, projectDescription, language } = body;
-
-    if (!context && !budget && !type && !projectDescription) {
-      return NextResponse.json(
-        { error: 'Please provide context or project details' },
-        { status: 400 }
-      );
-    }
-
-    // Build user prompt
-    const lang = language || 'en';
-    const langInstruction = lang === 'hi'
-      ? '\n\nIMPORTANT: Respond in Hindi language. All suggestions, titles, and descriptions must be in Hindi.'
-      : '\n\nIMPORTANT: Respond in English language.';
-
-    let userPrompt = `PROJECT_ID: ${project_id || 'default'}\n`;
-    userPrompt += `USER REQUEST: ${projectDescription || context || 'Help me plan a project'}\n\n`;
-    if (budget) userPrompt += `Budget: ₹${budget}\n`;
-    if (timeline) userPrompt += `Timeline: ${timeline} days\n`;
-    if (type) userPrompt += `Project Type: ${type}\n`;
-    if (pages) userPrompt += `Number of Pages: ${pages}\n`;
-    userPrompt += langInstruction;
-    userPrompt += `\nProvide suggestions as JSON only (no markdown, no extra text).`;
-
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
-
-    const result = await model.generateContent([
-      { text: SYSTEM_PROMPT },
-      { text: userPrompt }
-    ]);
-
-    const response = result.response;
-    let text = response.text();
-
-    // Clean up response - remove markdown code blocks if present
-    text = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-
-    // Parse JSON
-    const data = JSON.parse(text);
-
-    // Add timestamp if not present
-    if (!data.meta) {
-      data.meta = { generated_at: new Date().toISOString() };
-    }
-
-    return NextResponse.json(data);
-  } catch (error: any) {
-    console.error('AI Suggestion Error:', error);
-
-    // Return a fallback response
-    return NextResponse.json({
-      context: 'Error generating suggestions',
-      suggestions: [
-        {
-          id: 's1',
-          title: 'Standard Business Website',
-          description: 'A professional website with essential pages and features',
-          price: 15000,
-          currency: 'INR',
-          estimate_minutes: 720,
-          priority: 'P1',
-          tags: ['website', 'business', 'cms'],
-          subtasks: [
-            { title: 'Design homepage', estimate_minutes: 120 },
-            { title: 'Create content', estimate_minutes: 180 },
-            { title: 'Development', estimate_minutes: 300 },
-            { title: 'Testing & launch', estimate_minutes: 120 }
-          ],
-          confidence: 0.85,
-          rationale: 'A balanced solution for most business needs'
-        }
-      ],
-      meta: { generated_at: new Date().toISOString() },
-      error: error.message
+    const model = new GoogleGenerativeAI(apiKey).getGenerativeModel({
+      model: process.env.GEMINI_MODEL || DEFAULT_MODEL,
+      systemInstruction: SYSTEM_PROMPT,
+      generationConfig: { responseMimeType: 'application/json' },
     });
+    const result = await model.generateContent(
+      `Respond in ${languageName}.\nUSER REQUEST: ${projectDescription}`,
+      { timeout: 30_000 },
+    );
+    return NextResponse.json(suggestResponseSchema.parse(JSON.parse(result.response.text())));
+  } catch (error) {
+    // The detail stays in the server log: provider errors can name the model, project or key.
+    console.error('AI Suggestion Error:', error instanceof Error ? error.message : error);
+    return NextResponse.json({ error: 'The AI assistant could not answer. Please try again.' }, { status: 502 });
   }
 }

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Send, Sparkles, Globe, CheckCircle2, Circle, Trash2, FileText } from 'lucide-react'
 import LaserFlow from '@/components/LaserFlow'
+import { AI_MAX_DESCRIPTION, type Suggestion } from '@/lib/ai'
 
 interface Message {
   id: string
@@ -86,22 +87,15 @@ export default function AITodo() {
         })
       })
 
-      const data = await response.json()
-
-      // Handle different response formats
-      const suggestions = data.suggestions || []
-
-      // Create AI message from suggestions
-      let aiContent = ''
-      if (suggestions.length > 0) {
-        aiContent = suggestions.map((s: any, idx: number) =>
-          `${idx + 1}. **${s.title || 'Suggestion'}**\n${s.description || s.suggestion || ''}`
-        ).join('\n\n')
-      } else {
-        aiContent = language === 'en'
-          ? 'I\'ve analyzed your project. Here are some suggestions to help you get started.'
-          : 'मैंने आपके प्रोजेक्ट का विश्लेषण किया है। शुरू करने में मदद के लिए कुछ सुझाव हैं।'
+      const data = await response.json().catch(() => null)
+      if (!response.ok || !Array.isArray(data?.suggestions)) {
+        throw new Error(data?.error)
       }
+      const suggestions: Suggestion[] = data.suggestions
+
+      const aiContent = suggestions
+        .map((s, idx) => `${idx + 1}. ${s.title}\n${s.description}`)
+        .join('\n\n')
 
       const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -113,11 +107,11 @@ export default function AITodo() {
       setMessages(prev => [...prev, aiMessage])
 
       // Add suggestions as tasks
-      const newTasks = suggestions.map((s: any) => ({
-        id: Date.now().toString() + Math.random(),
-        text: s.title || s.suggestion || 'New Task',
+      const newTasks = suggestions.map((s) => ({
+        id: crypto.randomUUID(),
+        text: s.title,
         completed: false,
-        notes: s.description || ''
+        notes: s.description
       }))
 
       setTasks(prev => [...prev, ...newTasks])
@@ -128,7 +122,7 @@ export default function AITodo() {
         id: (Date.now() + 1).toString(),
         type: 'ai',
         content: language === 'en'
-          ? 'Sorry, something went wrong. Please try again.'
+          ? (error instanceof Error && error.message) || 'Sorry, something went wrong. Please try again.'
           : 'क्षमा करें, कुछ गलत हो गया। कृपया पुनः प्रयास करें।',
         timestamp: new Date()
       }
@@ -246,8 +240,10 @@ export default function AITodo() {
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                    onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && handleSend()}
                     placeholder={t.placeholder}
+                    aria-label={t.placeholder}
+                    maxLength={AI_MAX_DESCRIPTION}
                     className="flex-1 px-6 py-4 bg-white/90 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500 text-gray-800 placeholder-gray-400"
                     disabled={loading}
                   />
@@ -288,6 +284,8 @@ export default function AITodo() {
                         <button
                           onClick={() => toggleTaskStatus(task.id)}
                           className="mt-1 flex-shrink-0"
+                          aria-label={`Mark "${task.text}" as ${task.completed ? 'not done' : 'done'}`}
+                          aria-pressed={task.completed}
                         >
                           {task.completed ? (
                             <CheckCircle2 className="text-green-500" size={20} />
@@ -304,6 +302,7 @@ export default function AITodo() {
                         <button
                           onClick={() => deleteTask(task.id)}
                           className="text-red-400 hover:text-red-600 transition-colors flex-shrink-0"
+                          aria-label={`Delete "${task.text}"`}
                         >
                           <Trash2 size={16} />
                         </button>
@@ -312,6 +311,7 @@ export default function AITodo() {
                         value={task.notes}
                         onChange={(e) => updateTaskNotes(task.id, e.target.value)}
                         placeholder={t.addNote}
+                        aria-label={`Notes for "${task.text}"`}
                         className="w-full px-3 py-2 bg-gray-50 rounded-lg text-xs text-gray-600 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-300 resize-none"
                         rows={2}
                       />
