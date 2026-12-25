@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, ArrowRight, Text } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import clsx from 'clsx';
 import gsap from 'gsap';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
@@ -64,7 +64,7 @@ export default function Navbar() {
                 <Link href="/" aria-label="MakeYou home" className="flex items-center gap-2 text-xl font-bold tracking-tight z-50 relative group pointer-events-auto" onClick={(e) => window.location.pathname === '/' && handleScrollTo('body', e)}>
                     <Logo size={36} variant="icon" />
                     <div className="hidden sm:flex items-center gap-0">
-                        <Text className="text-2xl font-bold">MakeYou</Text>
+                        <span className="text-2xl font-bold">MakeYou</span>
                         <span className="text-primary">.</span>
                     </div>
                     <RotatingText
