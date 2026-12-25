@@ -7,6 +7,7 @@ function cn(...classes) {
   return classes.filter(Boolean).join(' ');
 }
 
+/** @type {import('react').ForwardRefExoticComponent<Record<string, unknown>>} */
 const RotatingText = forwardRef((props, ref) => {
   const {
     texts,
