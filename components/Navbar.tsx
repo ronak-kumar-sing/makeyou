@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Menu, X, ArrowRight, Text } from 'lucide-react';
 import clsx from 'clsx';
 import gsap from 'gsap';
@@ -11,9 +12,9 @@ import Logo from './Logo';
 gsap.registerPlugin(ScrollToPlugin);
 
 const navItems = [
-    { label: 'Work', href: '#work' },
-    { label: 'Process', href: '#process' }, // We can keep existing ID or map to new TrustSection
-    { label: 'Pricing', href: '#pricing' },
+    { label: 'Work', href: '/#work' },
+    { label: 'Process', href: '/#process' },
+    { label: 'Pricing', href: '/#pricing' },
 ];
 
 export default function Navbar() {
@@ -40,13 +41,12 @@ export default function Navbar() {
         return 'top-10';
     };
 
-    const handleScrollTo = (id: string, e: React.MouseEvent) => {
-        e.preventDefault();
+    // Smooth-scroll when the section is on this page, otherwise let the link navigate to it.
+    const handleScrollTo = (href: string, e: React.MouseEvent) => {
         setIsMobileMenuOpen(false);
-
-        // Check if it's just a hash or a full path
-        const element = document.querySelector(id);
+        const element = document.querySelector(href.replace(/^\//, ''));
         if (element) {
+            e.preventDefault();
             gsap.to(window, { duration: 1, scrollTo: element, ease: 'power3.inOut' });
         }
     };
@@ -61,7 +61,7 @@ export default function Navbar() {
             <div className="container-padding max-w-7xl mx-auto flex items-center justify-between pointer-events-none">
 
                 {/* Brand */}
-                <a href="#" className="flex items-center gap-2 text-xl font-bold tracking-tight z-50 relative group pointer-events-auto" onClick={(e) => handleScrollTo('body', e)}>
+                <Link href="/" aria-label="MakeYou home" className="flex items-center gap-2 text-xl font-bold tracking-tight z-50 relative group pointer-events-auto" onClick={(e) => window.location.pathname === '/' && handleScrollTo('body', e)}>
                     <Logo size={36} variant="icon" />
                     <div className="hidden sm:flex items-center gap-0">
                         <Text className="text-2xl font-bold">MakeYou</Text>
@@ -74,19 +74,19 @@ export default function Navbar() {
                         rotationInterval={2500}
                         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
                     />
-                </a>
+                </Link>
 
                 {/* Desktop Nav */}
                 <nav className="hidden md:flex items-center gap-8 pointer-events-auto">
                     {navItems.map((item) => (
-                        <a
+                        <Link
                             key={item.label}
                             href={item.href}
                             onClick={(e) => handleScrollTo(item.href, e)}
                             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                         >
                             {item.label}
-                        </a>
+                        </Link>
                     ))}
                     <a
                         href="#contact"
@@ -101,6 +101,8 @@ export default function Navbar() {
                 <button
                     className="md:hidden z-50 relative p-2 pointer-events-auto"
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={isMobileMenuOpen}
                 >
                     {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                 </button>
@@ -112,14 +114,14 @@ export default function Navbar() {
                         isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
                     )}>
                         {navItems.map((item) => (
-                            <a
+                            <Link
                                 key={item.label}
                                 href={item.href}
                                 onClick={(e) => handleScrollTo(item.href, e)}
                                 className="text-3xl font-bold tracking-tight hover:text-primary transition-colors"
                             >
                                 {item.label}
-                            </a>
+                            </Link>
                         ))}
                         <a
                             href="#contact"

@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Github, Twitter, Linkedin, Mail } from 'lucide-react';
+import Link from 'next/link';
 import ContactForm from './ContactForm';
 import Logo from './Logo';
 
@@ -16,7 +16,7 @@ export default function Footer() {
                             <span className="text-2xl font-bold">MAKEYOU<span className="text-primary">.</span></span>
                         </div>
                         <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none">
-                            Let's build something <span className="text-muted-foreground">visionary.</span>
+                            Let&apos;s build something <span className="text-muted-foreground">visionary.</span>
                         </h2>
                     </div>
 
@@ -37,10 +37,10 @@ export default function Footer() {
                             <div>
                                 <h4 className="font-semibold mb-4">Sitemap</h4>
                                 <ul className="space-y-3 text-muted-foreground">
-                                    <li><a href="#" className="hover:text-foreground transition-colors">Home</a></li>
-                                    <li><a href="#work" className="hover:text-foreground transition-colors">Work</a></li>
-                                    <li><a href="#process" className="hover:text-foreground transition-colors">Process</a></li>
-                                    <li><a href="#pricing" className="hover:text-foreground transition-colors">Pricing</a></li>
+                                    <li><Link href="/" className="hover:text-foreground transition-colors">Home</Link></li>
+                                    <li><Link href="/#work" className="hover:text-foreground transition-colors">Work</Link></li>
+                                    <li><Link href="/#process" className="hover:text-foreground transition-colors">Process</Link></li>
+                                    <li><Link href="/#pricing" className="hover:text-foreground transition-colors">Pricing</Link></li>
                                 </ul>
                             </div>
                         </div>
@@ -52,10 +52,6 @@ export default function Footer() {
                     <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border/40 text-sm text-muted-foreground">
                         <div>
                             &copy; {new Date().getFullYear()} MakeYou Digital. All rights reserved.
-                        </div>
-                        <div className="flex gap-6 mt-4 md:mt-0 pointer-events-auto">
-                            <a href="#" className="hover:text-foreground">Privacy Policy</a>
-                            <a href="#" className="hover:text-foreground">Terms of Service</a>
                         </div>
                     </div>
 

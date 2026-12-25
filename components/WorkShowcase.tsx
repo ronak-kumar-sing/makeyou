@@ -50,7 +50,10 @@ export default function WorkShowcase() {
                             {/* Visuals */}
                             <div className="flex-1 w-full relative group perspective-1000">
                                 {/* We show alternating device types for visual interest */}
-                                <div className="relative z-10 transform transition-transform duration-500 hover:scale-[1.01] cursor-pointer" onClick={() => window.open(project.link, '_blank')}>
+                                <div
+                                    className={`relative z-10 transform transition-transform duration-500 hover:scale-[1.01] ${project.link !== '#' ? 'cursor-pointer' : ''}`}
+                                    onClick={() => project.link !== '#' && window.open(project.link, '_blank', 'noopener,noreferrer')}
+                                >
                                     {project.type === 'desktop' ? (
                                         <DeviceFrame
                                             type="desktop"
@@ -88,12 +91,14 @@ export default function WorkShowcase() {
                                     <p className="text-sm font-medium text-foreground">{project.impact}</p>
                                 </div>
 
-                                <div className="pt-4">
-                                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-semibold tracking-wide uppercase group/link">
-                                        View Case Study
-                                        <ArrowUpRight className="ml-2 w-4 h-4 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1" />
-                                    </a>
-                                </div>
+                                {project.link !== '#' && (
+                                    <div className="pt-4">
+                                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-semibold tracking-wide uppercase group/link">
+                                            Visit Live Site
+                                            <ArrowUpRight className="ml-2 w-4 h-4 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1" />
+                                        </a>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     ))}

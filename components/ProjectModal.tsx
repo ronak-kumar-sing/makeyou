@@ -40,7 +40,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 
             // Play video
             if (videoRef.current) {
-                videoRef.current.play();
+                videoRef.current.play().catch(() => {}); // the poster image stays if it cannot play
             }
         } else {
             document.body.style.overflow = 'unset';
@@ -86,11 +86,15 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
         >
             <div
                 ref={contentRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-modal-title"
                 className="relative w-full max-w-5xl bg-card rounded-2xl shadow-2xl overflow-hidden border border-border/50"
             >
                 {/* Close Button */}
                 <button
                     onClick={handleClose}
+                    autoFocus
                     className="absolute top-4 right-4 z-10 p-2 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background transition-all duration-300 hover:scale-110 group"
                     aria-label="Close modal"
                 >
@@ -103,6 +107,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                         <video
                             ref={videoRef}
                             src={project.video}
+                            poster={project.imageDesktop}
                             className="w-full h-full object-cover"
                             loop
                             muted
@@ -122,7 +127,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                             </div>
 
                             {/* Title */}
-                            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+                            <h2 id="project-modal-title" className="text-3xl md:text-4xl font-bold tracking-tight">
                                 {project.title}
                             </h2>
 

@@ -14,22 +14,19 @@ interface DeviceFrameProps {
 
 export default function DeviceFrame({ type, src, videoSrc, alt, className }: DeviceFrameProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
+    // True only while frames are actually showing, so a slow or broken video never blanks the screenshot.
     const [isVideoVisible, setIsVideoVisible] = useState(false);
 
     const handleMouseEnter = () => {
-        if (videoSrc && videoRef.current) {
-            setIsVideoVisible(true);
-            videoRef.current.play().catch(e => console.error("Video play failed", e));
-        }
+        // play() rejects if the file cannot load or the pointer leaves first; the screenshot stays up.
+        videoRef.current?.play().catch(() => {});
     };
 
     const handleMouseLeave = () => {
-        if (videoSrc) {
-            setIsVideoVisible(false);
-            if (videoRef.current) {
-                videoRef.current.pause();
-                videoRef.current.currentTime = 0;
-            }
+        setIsVideoVisible(false);
+        if (videoRef.current) {
+            videoRef.current.pause();
+            videoRef.current.currentTime = 0;
         }
     };
 
@@ -61,6 +58,8 @@ export default function DeviceFrame({ type, src, videoSrc, alt, className }: Dev
                             loop
                             muted
                             playsInline
+                            preload="none"
+                            onPlaying={() => setIsVideoVisible(true)}
                             className={clsx("absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500", isVideoVisible ? "opacity-100" : "opacity-0")}
                         />
                     )}
@@ -94,6 +93,8 @@ export default function DeviceFrame({ type, src, videoSrc, alt, className }: Dev
                             loop
                             muted
                             playsInline
+                            preload="none"
+                            onPlaying={() => setIsVideoVisible(true)}
                             className={clsx("absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500", isVideoVisible ? "opacity-100" : "opacity-0")}
                         />
                     )}

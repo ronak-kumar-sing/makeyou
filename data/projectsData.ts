@@ -12,6 +12,9 @@ export interface Project {
     type: 'desktop' | 'mobile';
 }
 
+/** A direct file URL. A Cloudinary "player embed" URL is an HTML page and cannot be a <video> source. */
+const cloudinaryVideo = (publicId: string) => `https://res.cloudinary.com/dyvv2furt/video/upload/${publicId}.mp4`;
+
 export const projects: Project[] = [
     {
         id: 1,
@@ -22,7 +25,7 @@ export const projects: Project[] = [
         link: "https://www.student-nest.live/",
         imageMobile: "https://res.cloudinary.com/dyvv2furt/image/upload/v1765032892/gprlsd0qvqbnvn7fzgfy.png",
         imageDesktop: "https://res.cloudinary.com/dyvv2furt/image/upload/v1765032892/gprlsd0qvqbnvn7fzgfy.png",
-        video: "https://player.cloudinary.com/embed/?cloud_name=dyvv2furt&public_id=i6pgetbth9c3zitzgv5s",
+        video: cloudinaryVideo("i6pgetbth9c3zitzgv5s"),
         theme: "light",
         type: "desktop"
     },
@@ -35,7 +38,7 @@ export const projects: Project[] = [
         link: "https://cricket-hub-y63h.vercel.app/",
         imageMobile: "https://res.cloudinary.com/dyvv2furt/image/upload/v1769180305/tr5notfn5j8boietkbzq.png",
         imageDesktop: "https://res.cloudinary.com/dyvv2furt/image/upload/v1769180305/tr5notfn5j8boietkbzq.png",
-        video: "https://player.cloudinary.com/embed/?cloud_name=dyvv2furt&public_id=rbjf9hifdqq0xuynsxmd",
+        video: cloudinaryVideo("rbjf9hifdqq0xuynsxmd"),
         theme: "dark",
         type: "desktop"
     },
@@ -48,7 +51,7 @@ export const projects: Project[] = [
         link: "https://cafe-coffee-roan.vercel.app/",
         imageMobile: "https://res.cloudinary.com/dyvv2furt/image/upload/v1769179375/csbbjh1ja0mmcpsqipdb.png",
         imageDesktop: "https://res.cloudinary.com/dyvv2furt/image/upload/v1769179375/csbbjh1ja0mmcpsqipdb.png",
-        video: "https://res.cloudinary.com/dyvv2furt/video/upload/v1769179771/i5jfccfyiheamebzeowh.mov",
+        video: cloudinaryVideo("i5jfccfyiheamebzeowh"),
         theme: "light",
         type: "desktop"
     },
@@ -61,7 +64,7 @@ export const projects: Project[] = [
         link: "https://coaching-center-theta.vercel.app/",
         imageMobile: "https://res.cloudinary.com/dyvv2furt/image/upload/v1769179378/k6nlivfqmlgeti7l3bpx.png",
         imageDesktop: "https://res.cloudinary.com/dyvv2furt/image/upload/v1769179378/k6nlivfqmlgeti7l3bpx.png",
-        video: "https://player.cloudinary.com/embed/?cloud_name=dyvv2furt&public_id=qhpr4su6bzr12sb1bwcy",
+        video: cloudinaryVideo("qhpr4su6bzr12sb1bwcy"),
         theme: "light",
         type: "desktop"
     },
@@ -71,10 +74,10 @@ export const projects: Project[] = [
         category: "Agency Portfolio",
         description: "A stunning mobile-first portfolio website designed to convert visitors into high-value clients.",
         impact: "Optimized for mobile conversion and visual storytelling.",
-        link: "https://www.makeyou.online/",
+        link: "https://makeyou.vercel.app/",
         imageMobile: "https://res.cloudinary.com/dyvv2furt/image/upload/v1769865807/qjzyv5zcqfqjzjtwwtbn.png",
         imageDesktop: "https://res.cloudinary.com/dyvv2furt/image/upload/v1769865807/qjzyv5zcqfqjzjtwwtbn.png",
-        video: "https://player.cloudinary.com/embed/?cloud_name=dyvv2furt&public_id=mfc3z9gt7sbbq0gcpfa7",
+        video: cloudinaryVideo("mfc3z9gt7sbbq0gcpfa7"),
         theme: "dark",
         type: "mobile"
     },
@@ -84,10 +87,10 @@ export const projects: Project[] = [
         category: "Organization Website",
         description: "A professional website for ARPUFRL organization, showcasing their mission, services, and impact in the community.",
         impact: "Enhanced digital presence and community outreach.",
-        link: "https://arpufrl.org/",
+        link: "#", // arpufrl.org has expired; restore the URL once the domain is renewed
         imageMobile: "https://res.cloudinary.com/dyvv2furt/image/upload/v1765032906/bs1rm0cmvxetgs89oaki.png",
         imageDesktop: "https://res.cloudinary.com/dyvv2furt/image/upload/v1765032906/bs1rm0cmvxetgs89oaki.png",
-        video: "https://player.cloudinary.com/embed/?cloud_name=dyvv2furt&public_id=tbrny4vonlmk5fc6v9it",
+        video: cloudinaryVideo("tbrny4vonlmk5fc6v9it"),
         theme: "light",
         type: "desktop"
     }

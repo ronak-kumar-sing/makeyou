@@ -56,8 +56,17 @@ export default function ProjectCard({ project, onClick, index }: ProjectCardProp
     return (
         <div
             ref={cardRef}
-            className="project-card-item group relative cursor-pointer"
+            className="project-card-item group relative cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            role="button"
+            tabIndex={0}
+            aria-label={`View details for ${project.title}`}
             onClick={onClick}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onClick();
+                }
+            }}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >
