@@ -1,18 +1,23 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import gsap from 'gsap';
 import { X } from 'lucide-react';
 import RotatingText from './RotatingText.jsx';
 import { useLoading } from '../context/LoadingContext';
 
+const noSubscription = () => () => {};
+const readDismissed = () => localStorage.getItem('headerTopDismissed') === 'true';
+
 export default function HeaderTop() {
   const { isPreloaderComplete } = useLoading();
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(true);
+  const [isClosed, setIsClosed] = useState(false);
+  // False on the server and during hydration, then the stored preference.
+  const wasDismissed = useSyncExternalStore(noSubscription, readDismissed, () => false);
 
   useLayoutEffect(() => {
-    if (!isPreloaderComplete) return;
+    if (!isPreloaderComplete || !containerRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.from('.header-top-content', {
@@ -34,22 +39,14 @@ export default function HeaderTop() {
       duration: 0.4,
       ease: 'power2.in',
       onComplete: () => {
-        setIsVisible(false);
+        setIsClosed(true);
         // Store in localStorage to remember user preference
         localStorage.setItem('headerTopDismissed', 'true');
       }
     });
   };
 
-  // Check if user previously dismissed the banner
-  useLayoutEffect(() => {
-    const dismissed = localStorage.getItem('headerTopDismissed');
-    if (dismissed === 'true') {
-      setIsVisible(false);
-    }
-  }, []);
-
-  if (!isVisible) return null;
+  if (isClosed || wasDismissed) return null;
 
   return (
     <div ref={containerRef} className="fixed top-0 left-0 w-full z-[60] bg-gradient-to-r from-foreground/95 to-primary/95 backdrop-blur-md border-b border-white/10">

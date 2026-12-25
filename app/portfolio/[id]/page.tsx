@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, Code, CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 const projectsData = [
@@ -240,10 +241,12 @@ export default async function ProjectDetailPage(props: { params: Promise<{ id: s
                 >
                   <article className="bg-gray-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
                     <div className="relative h-48 overflow-hidden bg-gray-200">
-                      <img
+                      <Image
                         src={relatedProject.image}
                         alt={relatedProject.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="object-cover group-hover:scale-110 transition-transform duration-300"
                       />
                     </div>
                     <div className="p-6">

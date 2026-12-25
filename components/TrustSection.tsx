@@ -54,8 +54,8 @@ export default function TrustSection() {
             });
 
             // Timeline visualization
-            const steps = gsap.utils.toArray('.process-step');
-            steps.forEach((step: any, i) => {
+            const steps = gsap.utils.toArray<HTMLElement>('.process-step');
+            steps.forEach((step, i) => {
                 gsap.from(step, {
                     scrollTrigger: {
                         trigger: step,

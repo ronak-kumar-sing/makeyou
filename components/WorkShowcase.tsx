@@ -15,12 +15,12 @@ export default function WorkShowcase() {
 
     useLayoutEffect(() => {
         const ctx = gsap.context(() => {
-            const projects = gsap.utils.toArray('.project-card');
+            const cards = gsap.utils.toArray<HTMLElement>('.project-card');
 
-            projects.forEach((project: any) => {
-                gsap.from(project, {
+            cards.forEach((card) => {
+                gsap.from(card, {
                     scrollTrigger: {
-                        trigger: project,
+                        trigger: card,
                         start: 'top bottom-=100',
                         toggleActions: 'play none none reverse'
                     },

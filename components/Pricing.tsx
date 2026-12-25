@@ -111,7 +111,7 @@ export default function Pricing() {
 
                 <div className="mt-16 text-center space-y-3">
                     <p className="text-sm text-muted-foreground italic">* Pricing may vary based on business needs. All prices are negotiable.</p>
-                    <p className="text-muted-foreground">Not sure which plan is right for you? <a href="#contact" className="text-primary font-semibold hover:underline">Let's schedule a call</a> to discuss your needs.</p>
+                    <p className="text-muted-foreground">Not sure which plan is right for you? <a href="#contact" className="text-primary font-semibold hover:underline">Let&apos;s schedule a call</a> to discuss your needs.</p>
                 </div>
 
             </div>
