@@ -4,24 +4,6 @@ import { Quote, Star } from 'lucide-react';
 
 const testimonials: { quote: string; name: string; role: string; rating: number; website?: string }[] = [
     {
-        quote: "MakeYou transformed our digital presence completely. Our website traffic increased by 300% within the first month!",
-        name: "Priya Sharma",
-        role: "CEO, TechStart India",
-        rating: 5,
-    },
-    {
-        quote: "Incredible attention to detail and fast delivery. They understood our vision perfectly and exceeded expectations.",
-        name: "Rahul Patel",
-        role: "Founder, GrowthBox",
-        rating: 5,
-    },
-    {
-        quote: "Professional, creative, and reliable. Our sales doubled after launching the new site. Highly recommended!",
-        name: "Anita Desai",
-        role: "Director, LocalBiz Solutions",
-        rating: 5,
-    },
-    {
         quote: "The team created a stunning website for our NGO that perfectly communicates our mission. The attention to detail and clean design has helped us reach more people than ever before.",
         name: "Prajjwal Shukla",
         role: "Founder, ARPU Future Rise Life Foundation",
@@ -39,15 +21,15 @@ export default function Testimonials() {
                         Testimonials
                     </span>
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-                        What Our Clients Say
+                        What a Client Says
                     </h2>
                     <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                        Don&apos;t just take our word for it. Here&apos;s what our clients have to say about working with us.
+                        Don&apos;t just take our word for it. Here&apos;s what a client had to say about working with us.
                     </p>
                 </div>
 
                 {/* Testimonial Cards */}
-                <div className="grid md:grid-cols-3 gap-8">
+                <div className="mx-auto grid max-w-2xl gap-8">
                     {testimonials.map((testimonial, index) => (
                         <div
                             key={index}
