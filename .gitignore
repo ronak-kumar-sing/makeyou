@@ -42,3 +42,8 @@ next-env.d.ts
 
 # data directory
 /data/submissions.json
+
+# local test output
+/test-results/
+/playwright-report/
+!.env.example
